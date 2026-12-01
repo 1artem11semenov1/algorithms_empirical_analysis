@@ -1,4 +1,3 @@
-import random
 import statistics as st
 import time
 import csv
@@ -6,35 +5,8 @@ import numpy as np
 from scipy.stats import beta
 
 import kosaraju
+import graph_utils
 
-def generate_random_graph(V, E):
-    
-    # Проверка на максимально возможное количество рёбер
-    max_edges = V * (V - 1)
-    
-    if E > max_edges:
-        raise ValueError(f"Слишком много рёбер для {V} вершин. Максимум: {max_edges}")
-    
-    # Инициализация пустого списка смежности
-    adjacency_list = {i: [] for i in range(V)}
-    
-    edges_added = 0
-    
-    while edges_added < E:
-        # Случайно выбираем две различные вершины
-        u = random.randint(0, V - 1)
-        v = random.randint(0, V - 1)
-        
-        # Исключаем петли и дублированные рёбра
-        if (u==v) or (v in adjacency_list[u]):
-            continue
-        
-        # Добавляем ребро
-        adjacency_list[u].append(v)
-        
-        edges_added += 1
-    
-    return adjacency_list
 
 def get_avg_execute_time(graph):
     times = []
@@ -121,7 +93,7 @@ def analyze_algo():
                 
                     all_times_for_point = []
                     for _ in range(50):
-                        G = generate_random_graph(V, E)
+                        G = graph_utils.generate_random_graph(V, E)
                         all_times_for_point.append(get_avg_execute_time(G))
 
                     trust_time = get_trust_complexity(all_times_for_point, gamma=0.95)
@@ -145,7 +117,7 @@ def analyze_algo():
     times_E_eq_V = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, V)
+            G = graph_utils.generate_random_graph(V, V)
             times_E_eq_V.append(get_avg_execute_time(G))
     print(times_E_eq_V)
     
@@ -153,7 +125,7 @@ def analyze_algo():
     times_E_2V = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, 2*V)
+            G = graph_utils.generate_random_graph(V, 2*V)
             times_E_2V.append(get_avg_execute_time(G))
     print(times_E_2V)
 
@@ -161,7 +133,7 @@ def analyze_algo():
     times_E_5V = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, 5*V)
+            G = graph_utils.generate_random_graph(V, 5*V)
             times_E_5V.append(get_avg_execute_time(G))
     print(times_E_5V)
     
@@ -175,7 +147,7 @@ def analyze_algo():
     times_E_VlogV = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(V*math.log(V)))
+            G = graph_utils.generate_random_graph(V, round(V*math.log(V)))
             times_E_VlogV.append(get_avg_execute_time(G))
     print(times_E_VlogV)
     
@@ -183,7 +155,7 @@ def analyze_algo():
     times_E_Vp14 = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(math.pow(V,1.4)))
+            G = graph_utils.generate_random_graph(V, round(math.pow(V,1.4)))
             times_E_Vp14.append(get_avg_execute_time(G))
     print(times_E_Vp14)
 
@@ -191,7 +163,7 @@ def analyze_algo():
     times_E_VsqrtV = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(V*math.sqrt(V)))
+            G = graph_utils.generate_random_graph(V, round(V*math.sqrt(V)))
             times_E_VsqrtV.append(get_avg_execute_time(G))
     print(times_E_VsqrtV)
     
@@ -204,7 +176,7 @@ def analyze_algo():
     times_E_01V2 = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(0,1*math.pow(V,2)))
+            G = graph_utils.generate_random_graph(V, round(0,1*math.pow(V,2)))
             times_E_01V2.append(get_avg_execute_time(G))
     print(times_E_01V2)
     
@@ -213,7 +185,7 @@ def analyze_algo():
     times_E_02V2 = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(0,2*math.pow(V,2)))
+            G = graph_utils.generate_random_graph(V, round(0,2*math.pow(V,2)))
             times_E_02V2.append(get_avg_execute_time(G))
     print(times_E_02V2)
 
@@ -222,7 +194,7 @@ def analyze_algo():
     times_E_04V2 = []
     for V in v_range:
         for _ in range(50):
-            G = generate_random_graph(V, round(0,4*math.pow(V,2)))
+            G = graph_utils.generate_random_graph(V, round(0,4*math.pow(V,2)))
             times_E_04V2.append(get_avg_execute_time(G))
     print(times_E_04V2)
     
@@ -242,7 +214,7 @@ def analyze_algo():
     # полный граф
     times_bad_case = []
     for V in v_range:
-        G = generate_random_graph(V, V*(V-1))
+        G = graph_utils.generate_random_graph(V, V*(V-1))
         times_bad_case.append(get_avg_execute_time(G))
     '''
     '''
@@ -255,7 +227,7 @@ def analyze_algo():
 
     '''
     # гистограмма разреженый граф
-    graph1 = generate_random_graph(200,200)
+    graph1 = graph_utils.generate_random_graph(200,200)
     times = []
     for _ in range(1000):
         times.append(get_avg_execute_time(graph1))
@@ -265,7 +237,7 @@ def analyze_algo():
     plt.show()
     
     # гистограмма полный граф
-    graph1 = generate_random_graph(50,50*49)
+    graph1 = graph_utils.generate_random_graph(50,50*49)
     times = []
     for _ in range(5000):
         times.append(get_avg_execute_time(graph1))
