@@ -101,6 +101,10 @@ def generate_random_graph_adj_with_weight(V, E, min_weight=1, max_weight=10, dir
 '''
 матрица смежности с весами для алгоритма Флойда-Уоршела
 '''
+def generate_random_graph_matrix_with_weight(V, E, min_weight=1, max_weight=10, directed=True):
+    _, edges = generate_random_graph_adj_with_weight(V, E, min_weight, max_weight, directed)
+    return graph_to_adj_matrix(V, edges, directed)
+
 def graph_to_adj_matrix(V, edges, directed=True):
     INF = math.inf
     matrix = [[INF] * V for _ in range(V)]

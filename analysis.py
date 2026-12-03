@@ -6,6 +6,8 @@ from scipy.stats import beta
 
 import kosaraju
 import graph_utils
+import Algorithm
+from Algorithm import Algorithm
 
 
 def get_avg_execute_time(graph):
@@ -56,7 +58,7 @@ def get_trust_complexity(times, gamma=0.95):
     return f_gamma
 
 
-def analyze_algo():
+def analyze_algo(algo, input_generator):
     '''
     рассматриваются точки (V,E)
     V фиксируем (от 50 до 1000 с шагом 50) и варьируем E
@@ -72,7 +74,8 @@ def analyze_algo():
         'Medium': [0.05, 0.1, 0.15],
         'Dense':  [0.3, 0.4, 0.5]
     }
-    v_range = range(50, 501, 50)
+    #v_range = range(50, 501, 50)
+    v_range = range(10, 101, 10)
     filename = "kosaraju_results_500_trustTime.csv"
 
     # Открываем файл для параллельной записи
@@ -93,8 +96,10 @@ def analyze_algo():
                 
                     all_times_for_point = []
                     for _ in range(50):
-                        G = graph_utils.generate_random_graph(V, E)
-                        all_times_for_point.append(get_avg_execute_time(G))
+                        #G = graph_utils.generate_random_graph(V, E)
+                        #all_times_for_point.append(get_avg_execute_time(G))
+                        G = input_generator(V,E)
+                        all_times_for_point.append(algo.get_avg_execute_time(G))
 
                     trust_time = get_trust_complexity(all_times_for_point, gamma=0.95)
 
